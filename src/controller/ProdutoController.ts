@@ -13,6 +13,11 @@ export class ProdutoController implements ProdutoRepository {
   }
 
   listarTodos(): void {
+    if (this.listaProdutos.length === 0) {
+      console.log("Nenhum produto cadastrado.");
+      return;
+    }
+
     for (let produto of this.listaProdutos) {
       produto.visualizar();
       console.log("-----------------------------");
@@ -22,6 +27,7 @@ export class ProdutoController implements ProdutoRepository {
   cadastrar(produto: Produto): void {
     this.listaProdutos.push(produto);
     console.log("Produto cadastrado com sucesso!");
+    console.log("------------------------------");
   }
 
   atualizar(produto: Produto): void {
