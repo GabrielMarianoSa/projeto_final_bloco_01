@@ -1,50 +1,73 @@
-import * as readlineSync from 'readline-sync';
+import * as readlineSync from "readline-sync";
+import { ProdutoController } from "./controller/ProdutoController";
+import { ProdutoAlimento } from "./model/ProdutoAlimento";
 
 let opcao: number;
+const produtos = new ProdutoController();
 
 do {
+  console.log("\n*****************************************************");
+  console.log("                                                     ");
+  console.log("                E-COMMERCE MARIANO                   ");
+  console.log("                                                     ");
+  console.log("*****************************************************");
+  console.log("                                                     ");
+  console.log("            1 - Cadastrar Produto                    ");
+  console.log("            2 - Listar Produtos                      ");
+  console.log("            3 - Atualizar Produto                    ");
+  console.log("            4 - Deletar Produto                      ");
+  console.log("            5 - Sair                                 ");
+  console.log("                                                     ");
+  console.log("*****************************************************");
 
-console.log("\n*****************************************************");
-console.log("                                                     ");
-console.log("                E-COMMERCE MARIANO                   ");
-console.log("                                                     ");
-console.log("*****************************************************");
-console.log("                                                     ");
-console.log("            1 - Cadastrar Produto                    ");
-console.log("            2 - Listar Produtos                      ");
-console.log("            3 - Atualizar Produto                    ");
-console.log("            4 - Deletar Produto                      ");
-console.log("            5 - Sair                                 ");
-console.log("                                                     ");
-console.log("*****************************************************");
+  opcao = readlineSync.questionInt("Entre com a opcao desejada: ");
 
-opcao = readlineSync.questionInt("Entre com a opcao desejada: ");
+  try {
+    switch (opcao) {
+      case 1:
+        let nome = readlineSync.question("Nome do produto: ");
+        let preco = readlineSync.questionFloat("Preco: ");
+        let validade = readlineSync.question("Validade: ");
 
-switch(opcao){
+        produtos.cadastrar(
+          new ProdutoAlimento(produtos.gerarId(), nome, preco, validade),
+        );
+        break;
 
-case 1:
-console.log("Cadastrar Produto");
-break;
+      case 2:
+        produtos.listarTodos();
+        break;
 
-case 2:
-console.log("Listar Produtos");
-break;
+      case 3:
+        let idUpdate = readlineSync.questionInt("ID do produto: ");
 
-case 3:
-console.log("Atualizar Produto");
-break;
+        let nomeUpdate = readlineSync.question("Novo nome: ");
+        let precoUpdate = readlineSync.questionFloat("Novo preco: ");
+        let validadeUpdate = readlineSync.question("Nova validade: ");
 
-case 4:
-console.log("Deletar Produto");
-break;
+        produtos.atualizar(
+          new ProdutoAlimento(
+            idUpdate,
+            nomeUpdate,
+            precoUpdate,
+            validadeUpdate,
+          ),
+        );
+        break;
 
-case 5:
-console.log("Programa Finalizado!");
-break;
+      case 4:
+        let idDelete = readlineSync.questionInt("ID do produto: ");
+        produtos.deletar(idDelete);
+        break;
 
-default:
-console.log("Opcao invalida!");
+      case 5:
+        console.log("Programa Finalizado!");
+        break;
 
-}
-
-} while(opcao !== 5);
+      default:
+        console.log("Opcao invalida!");
+    }
+  } catch (error) {
+    console.log("Erro ao executar a operação!");
+  }
+} while (opcao !== 5);
